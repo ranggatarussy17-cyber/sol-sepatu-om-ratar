@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172b4d">
+<title>Sol Sepatu Om Ratar</title>
+<style>
+:root{--navy:#172b4d;--navy2:#244777;--gold:#e8b65d;--bg:#f4f6fa;--card:#fff;--ink:#202938;--muted:#687386;--line:#e4e9f0;--green:#16865b;--soft:#fff7e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Arial, sans-serif}
+button,input,textarea,select{font:inherit}
+.wrap{width:min(100% - 30px,760px);margin:auto}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.head{display:flex;align-items:center;gap:12px;padding:12px 0}
+.logo{width:46px;height:46px;border-radius:14px;background:var(--navy);color:var(--gold);display:grid;place-items:center;font-size:22px;font-weight:900}
+.brand b{display:block;font-size:16px;color:var(--navy)}
+.brand small{color:var(--muted)}
+main{padding:22px 0 100px}
+.page{display:none}.page.active{display:grid;gap:20px}
+.hero{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:28px 22px;border-radius:22px;overflow:hidden}
+.hero .eyebrow{color:var(--gold);font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:12px}
+.hero h1{font-size:clamp(27px,6vw,40px);line-height:1.15;margin:9px 0 12px}
+.hero p{color:#e5eaf2;margin:0 0 20px}
+.hero-art{font-size:76px;text-align:center;line-height:1.3;margin:8px 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 17px;background:var(--gold);color:#202938;text-decoration:none;font-weight:800;cursor:pointer}
+.btn.full{width:100%}.btn.dark{background:var(--navy);color:white}.btn.outline{background:white;border:1px solid var(--line);color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat,.card,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px}
+.stat{text-align:center;padding:14px 8px}.stat b{display:block;color:var(--navy);font-size:17px}.stat small{color:var(--muted);font-size:12px}
+.section-title{margin:0 0 12px;font-size:20px;color:var(--navy)}
+.panel{padding:18px}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.service{padding:15px;border:1px solid var(--line);border-radius:14px;background:white}
+.service .emoji{font-size:26px}.service b{display:block;margin:5px 0}.service small{display:block;color:var(--muted);min-height:38px}
+.price{font-weight:800;color:var(--green);margin-top:8px}
+.steps{display:grid;gap:13px}.step{display:flex;gap:12px;align-items:flex-start}.num{width:30px;height:30px;flex:none;border-radius:50%;background:var(--soft);color:#8a5a14;display:grid;place-items:center;font-weight:800}
+.step p{margin:2px 0;color:var(--muted)}
+form{display:grid;gap:16px}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+legend{font-size:17px;font-weight:800;color:var(--navy);margin-bottom:10px}
+.choice{display:flex;align-items:center;gap:10px;padding:13px;border-bottom:1px solid var(--line)}
+.choice:last-child{border:0}.choice input{width:20px;height:20px;accent-color:var(--navy)}
+.choice .details{flex:1}.choice small{display:block;color:var(--muted)}
+.choice .price{white-space:nowrap;margin:0}
+.fields{display:grid;gap:12px}
+label.field{display:grid;gap:6px;font-weight:700;font-size:14px}
+input[type=text],input[type=number],input[type=date],textarea,select{width:100%;border:1px solid #d7deea;border-radius:10px;padding:12px;background:#fff;color:var(--ink);min-width:0}
+input:focus,textarea:focus,select:focus{outline:3px solid #e8b65d55;border-color:var(--gold)}
+textarea{resize:vertical}
+.hint{font-size:12px;color:var(--muted);font-weight:400}
+.preview{display:none;width:100%;max-height:230px;object-fit:contain;border-radius:12px;border:1px solid var(--line);margin-top:8px;background:#f7f8fa}
+.summary{background:#f8fafc;border:1px dashed #b8c3d3;padding:14px;border-radius:12px}
+.summary-line{display:flex;justify-content:space-between;gap:12px;padding:5px 0}
+.summary-line.total{border-top:1px solid var(--line);margin-top:8px;padding-top:12px;font-weight:900;font-size:18px;color:var(--navy)}
+.notice{background:var(--soft);padding:12px;border-radius:12px;color:#6e4b12;font-size:13px}
+.error{color:#b42318;font-weight:700;margin:0}
+.contact-row{padding:14px;display:flex;gap:12px;border-bottom:1px solid var(--line)}.contact-row:last-child{border:0}
+.contact-row b{display:block}.contact-row small{color:var(--muted)}
+.faq details{padding:14px;border-bottom:1px solid var(--line)}.faq details:last-child{border:0}.faq summary{font-weight:700;cursor:pointer}.faq p{color:var(--muted);margin:8px 0 0}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);z-index:12;padding-bottom:env(safe-area-inset-bottom)}
+.nav-inner{display:grid;grid-template-columns:repeat(4,1fr);max-width:760px;margin:auto}
+nav button{border:0;background:none;padding:10px 3px;color:var(--muted);font-size:12px;font-weight:700;cursor:pointer}
+nav button span{display:block;font-size:20px}nav button.active{color:var(--navy)}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:480px){.service-grid{grid-template-columns:1fr}.stats{gap:6px}.stat{padding:12px 4px}.stat b{font-size:15px}.hero{padding:24px 18px}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <div class="logo">SR</div>
+  <div class="brand"><b>Sol Sepatu Om Ratar</b><small>Jasa sol &amp; jahit sepatu</small></div>
+</div></header>
+
+<main class="wrap">
+<section class="page active" id="beranda">
+  <div class="hero">
+    <div class="eyebrow">Sol Sepatu Om Ratar</div>
+    <h1>Sepatu rusak? Kami bantu perbaiki.</h1>
+    <p>Layanan perbaikan sol dan jahit sepatu dengan harga terjangkau. Pesan dengan mudah melalui WhatsApp.</p>
+    <div class="hero-art" aria-label="Ilustrasi sepatu">👟</div>
+    <button class="btn" onclick="showPage('pesan')">Pesan sekarang →</button>
+  </div>
+  <div class="stats">
+    <div class="stat"><b>Rp15–25 rb</b><small>Rentang harga</small></div>
+    <div class="stat"><b>Praktis</b><small>Pesan via WhatsApp</small></div>
+    <div class="stat"><b>Diantar</b><small>Setelah selesai</small></div>
+  </div>
+  <section><h2 class="section-title">Kenapa memilih kami?</h2>
+    <div class="panel">
+      <div class="steps">
+        <div class="step"><span class="num">✓</span><div><b>Harga jelas</b><p>Estimasi harga ditampilkan sebelum pesanan dikirim.</p></div></div>
+        <div class="step"><span class="num">✓</span><div><b>Pemesanan mudah</b><p>Isi formulir dan lanjutkan pesanan melalui WhatsApp.</p></div></div>
+        <div class="step"><span class="num">✓</span><div><b>Sepatu diantar kembali</b><p>Pelanggan mengantar sepatu ke tempat kami. Setelah selesai, sepatu diantar ke alamat pelanggan.</p></div></div>
+      </div>
+    </div>
+  </section>
+  <section><h2 class="section-title">Cara pemesanan</h2>
+    <div class="panel steps">
+      <div class="step"><span class="num">1</span><div><b>Pilih layanan</b><p>Pilih jenis perbaikan yang dibutuhkan.</p></div></div>
+      <div class="step"><span class="num">2</span><div><b>Isi data pesanan</b><p>Masukkan nama, jumlah sepatu, alamat, dan foto jika ada.</p></div></div>
+      <div class="step"><span class="num">3</span><div><b>Antar sepatu</b><p>Antarkan sepatu ke Galileo Indekost.</p></div></div>
+      <div class="step"><span class="num">4</span><div><b>Konfirmasi melalui WhatsApp</b><p>Harga dan waktu selesai dikonfirmasi setelah sepatu diperiksa.</p></div></div>
+    </div>
+  </section>
+</section>
+
+<section class="page" id="layanan">
+  <section><h2 class="section-title">Daftar layanan &amp; harga</h2>
+    <div class="service-grid">
+      <article class="service"><div class="emoji">👞</div><b>Ganti sol</b><small>Penggantian sol sepatu yang sudah aus atau rusak.</small><div class="price">Rp25.000 / pasang</div></article>
+      <article class="service"><div class="emoji">🧵</div><b>Jahit sol</b><small>Jahitan pada bagian sol agar lebih kuat.</small><div class="price">Rp20.000 / pasang</div></article>
+      <article class="service"><div class="emoji">🩹</div><b>Lem sol</b><small>Untuk sol sepatu yang mulai terlepas.</small><div class="price">Rp15.000 / pasang</div></article>
+      <article class="service"><div class="emoji">🪡</div><b>Jahit bagian atas</b><small>Perbaikan jahitan pada bagian atas sepatu.</small><div class="price">Rp25.000 / pasang</div></article>
+    </div>
+    <p class="notice">Harga di atas merupakan estimasi awal. Biaya akhir dapat dikonfirmasi setelah kondisi sepatu diperiksa. Layanan tambahan perlu dikonfirmasi terlebih dahulu.</p>
+    <button class="btn dark full" onclick="showPage('pesan')">Pilih layanan &amp; pesan</button>
+  </section>
+</section>
+
+<section class="page" id="pesan">
+  <section><h2 class="section-title">Formulir pemesanan</h2>
+    <p class="hint">Lengkapi data berikut. Pesanan akan dirangkum sebelum dibuka di WhatsApp.</p>
+    <form id="orderForm">
+      <fieldset><legend>1. Pilih layanan</legend><div class="card">
+        <label class="choice"><input type="checkbox" name="service" value="Ganti sol" data-price="25000"><span class="details"><b>Ganti sol</b><small>Penggantian sol lama</small></span><span class="price">Rp25.000</span></label>
+        <label class="choice"><input type="checkbox" name="service" value="Jahit sol" data-price="20000"><span class="details"><b>Jahit sol</b><small>Jahitan bagian sol</small></span><span class="price">Rp20.000</span></label>
+        <label class="choice"><input type="checkbox" name="service" value="Lem sol" data-price="15000"><span class="details"><b>Lem sol</b><small>Sol yang mulai terlepas</small></span><span class="price">Rp15.000</span></label>
+        <label class="choice"><input type="checkbox" name="service" value="Jahit bagian atas sepatu" data-price="25000"><span class="details"><b>Jahit bagian atas</b><small>Perbaikan jahitan bagian atas</small></span><span class="price">Rp25.000</span></label>
+        <label class="choice"><input type="checkbox" name="service" value="Layanan lainnya" data-price="0"><span class="details"><b>Layanan lainnya</b><small>Harga dikonfirmasi setelah pemeriksaan</small></span><span class="price">Konfirmasi</span></label>
+      </div></fieldset>
+      <fieldset><legend>2. Informasi sepatu</legend><div class="panel fields">
+        <label class="field">Jenis sepatu<input type="text" id="shoeType" placeholder="Contoh: sneakers, pantofel, boots" required></label>
+        <label class="field">Jumlah pasang<input type="number" id="quantity" min="1" max="20" value="1" required></label>
+        <label class="field">Foto kondisi sepatu <span class="hint">(opsional, JPG/PNG/WEBP maksimal 5 MB)</span><input type="file" id="photo" accept="image/jpeg,image/png,image/webp"><img id="preview" class="preview" alt="Pratinjau foto sepatu"></label>
+        <label class="field">Catatan kerusakan<textarea id="notes" rows="3" placeholder="Jelaskan bagian sepatu yang rusak (opsional)"></textarea></label>
+      </div></fieldset>
+      <fieldset><legend>3. Data pelanggan</legend><div class="panel fields">
+        <label class="field">Nama lengkap<input type="text" id="customerName" autocomplete="name" required></label>
+        <label class="field">Nomor WhatsApp pelanggan<input type="text" id="customerPhone" inputmode="tel" placeholder="Contoh: 08xxxxxxxxxx"></label>
+        <label class="field">Alamat pengantaran kembali<textarea id="address" rows="2" placeholder="Alamat lengkap untuk pengantaran sepatu setelah selesai" required></textarea></label>
+        <label class="field">Rencana tanggal mengantar sepatu<input type="date" id="dropDate"></label>
+      </div></fieldset>
+      <fieldset><legend>4. Ringkasan biaya</legend>
+        <div class="summary" aria-live="polite">
+          <div class="summary-line"><span>Harga layanan terpilih</span><b id="unitTotal">Rp0</b></div>
+          <div class="summary-line"><span>Jumlah pasang</span><b id="qtyText">1 pasang</b></div>
+          <div class="summary-line total"><span>Estimasi total</span><span id="grandTotal">Rp0</span></div>
+          <p class="hint" id="priceNote">Pilih layanan untuk melihat estimasi biaya.</p>
+        </div>
+      </fieldset>
+      <div class="notice"><b>Estimasi pengerjaan:</b> sekitar 1–3 hari kerja setelah sepatu diterima. Waktu sebenarnya akan dikonfirmasi setelah pemeriksaan dan dapat berubah sesuai tingkat kerusakan serta antrean.</div>
+      <p class="error" id="error" role="alert" hidden></p>
+      <button class="btn dark full" type="submit">Buat ringkasan pesanan</button>
+      <div id="result" class="panel" hidden>
+        <h3 style="margin-top:0;color:var(--navy)">Pesanan siap dikirim</h3>
+        <p class="hint">Periksa kembali ringkasan. Foto tidak terkirim otomatis melalui tautan WhatsApp; lampirkan foto secara manual di chat jika diperlukan.</p>
+        <pre id="orderText" style="white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.6 Arial"></pre>
+        <a class="btn full" id="sendWA" href="#" target="_blank" rel="noopener">Lanjutkan ke WhatsApp</a>
+      </div>
+    </form>
+  </section>
+</section>
+
+<section class="page" id="kontak">
+  <section><h2 class="section-title">Hubungi kami</h2>
+    <div class="card">
+      <div class="contact-row"><div>📱</div><div><b>WhatsApp</b><small>0853-9950-7448</small></div></div>
+      <div class="contact-row"><div>📍</div><div><b>Tempat penerimaan sepatu</b><small>Galileo Indekost</small></div></div>
+      <div class="contact-row"><div>🚚</div><div><b>Pengantaran kembali</b><small>Sepatu diantar ke alamat pelanggan setelah selesai.</small></div></div>
+    </div>
+    <a class="btn dark full" style="margin-top:14px" href="https://wa.me/6285399507448" target="_blank" rel="noopener">Chat WhatsApp</a>
+  </section>
+  <section><h2 class="section-title">Pertanyaan umum</h2>
+    <div class="card faq">
+      <details><summary>Berapa harga perbaikan?</summary><p>Harga estimasi berkisar Rp15.000–Rp25.000 per pasang, bergantung pada layanan. Harga akhir dikonfirmasi setelah sepatu diperiksa.</p></details>
+      <details><summary>Apakah sepatu dijemput?</summary><p>Tidak. Pelanggan mengantar sepatu sendiri ke Galileo Indekost.</p></details>
+      <details><summary>Bagaimana sepatu dikembalikan?</summary><p>Setelah selesai diperbaiki, sepatu diantar ke alamat pelanggan yang dicantumkan dalam formulir.</p></details>
+      <details><summary>Berapa lama pengerjaannya?</summary><p>Estimasi awal sekitar 1–3 hari kerja setelah sepatu diterima. Waktu pastinya dikonfirmasi setelah pemeriksaan.</p></details>
+      <details><summary>Apakah foto sepatu wajib?</summary><p>Tidak wajib. Foto membantu menjelaskan kerusakan. Jika ingin mengirim foto, lampirkan secara manual saat chat WhatsApp terbuka.</p></details>
+    </div>
+  </section>
+</section>
+<footer>© <span id="year"></span> Sol Sepatu Om Ratar · Terima kasih telah mempercayakan sepatu Anda.</footer>
+</main>
+
+<nav aria-label="Navigasi utama"><div class="nav-inner">
+  <button class="active" data-page="beranda" onclick="showPage('beranda')"><span>⌂</span>Beranda</button>
+  <button data-page="layanan" onclick="showPage('layanan')"><span>◫</span>Layanan</button>
+  <button data-page="pesan" onclick="showPage('pesan')"><span>＋</span>Pesan</button>
+  <button data-page="kontak" onclick="showPage('kontak')"><span>☎</span>Kontak</button>
+</div></nav>
+
+<script>
+const BUSINESS_WA = "6285399507448"; // Ganti jika nomor WhatsApp usaha berubah.
+const rupiah = angka => new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(angka);
+
+function showPage(page){
+  document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===page));
+  history.replaceState(null,"","#"+page);
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+const checks = [...document.querySelectorAll('input[name="service"]')];
+const quantity = document.getElementById("quantity");
+function updateTotal(){
+  const selected = checks.filter(c=>c.checked);
+  const perPair = selected.reduce((sum,c)=>sum+Number(c.dataset.price),0);
+  const qty = Math.max(1,Number(quantity.value)||1);
+  const hasOther = selected.some(c=>c.dataset.price==="0");
+  document.getElementById("unitTotal").textContent=rupiah(perPair);
+  document.getElementById("qtyText").textContent=qty+" pasang";
+  document.getElementById("grandTotal").textContent=rupiah(perPair*qty)+(hasOther?" + layanan lain dikonfirmasi":"");
+  document.getElementById("priceNote").textContent=selected.length
+    ?"Estimasi dihitung per pasang. Harga akhir dikonfirmasi setelah pemeriksaan."
+    :"Pilih layanan untuk melihat estimasi biaya.";
+}
+checks.forEach(c=>c.addEventListener("change",updateTotal));
+quantity.addEventListener("input",updateTotal);
+
+const photo=document.getElementById("photo");
+photo.addEventListener("change",()=>{
+  const file=photo.files[0], preview=document.getElementById("preview");
+  preview.style.display="none";
+  if(!file)return;
+  if(file.size>5*1024*1024){alert("Ukuran foto maksimal 5 MB.");photo.value="";return;}
+  const reader=new FileReader();
+  reader.onload=e=>{preview.src=e.target.result;preview.style.display="block";};
+  reader.readAsDataURL(file);
+});
+
+const dateInput=document.getElementById("dropDate");
+const today=new Date();
+dateInput.min=new Date(today.getTime()-today.getTimezoneOffset()*60000).toISOString().slice(0,10);
+
+document.getElementById("orderForm").addEventListener("input",()=>{
+  document.getElementById("error").hidden=true;
+  document.getElementById("result").hidden=true;
+});
+
+document.getElementById("orderForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const error=document.getElementById("error");
+  const selected=checks.filter(c=>c.checked);
+  const name=document.getElementById("customerName").value.trim();
+  const shoe=document.getElementById("shoeType").value.trim();
+  const address=document.getElementById("address").value.trim();
+  const qty=Number(quantity.value);
+  const file=photo.files[0];
+  if(!selected.length){error.textContent="Silakan pilih minimal satu layanan.";error.hidden=false;return;}
+  if(!name||!shoe||!address){error.textContent="Lengkapi nama, jenis sepatu, dan alamat pengantaran.";error.hidden=false;return;}
+  if(!Number.isInteger(qty)||qty<1||qty>20){error.textContent="Jumlah pasang harus antara 1 sampai 20.";error.hidden=false;return;}
+  const perPair=selected.reduce((sum,c)=>sum+Number(c.dataset.price),0);
+  const hasOther=selected.some(c=>c.dataset.price==="0");
+  const total=perPair*qty;
+  const lines=[
+    "HALO, SAYA INGIN MEMESAN JASA SOL SEPATU",
+    "",
+    "Nama: "+name,
+    "Nomor WhatsApp: "+(document.getElementById("customerPhone").value.trim()||"Belum diisi"),
+    "Layanan: "+selected.map(c=>c.value).join(", "),
+    "Jenis sepatu: "+shoe,
+    "Jumlah: "+qty+" pasang",
+    "Estimasi biaya: "+rupiah(total)+(hasOther?" (belum termasuk layanan lain yang perlu dikonfirmasi)":""),
+    "Rencana antar: "+(dateInput.value||"Belum ditentukan"),
+    "Alamat pengantaran kembali: "+address,
+    "Catatan: "+(document.getElementById("notes").value.trim()||"-"),
+    "Foto sepatu: "+(file?file.name+" (akan saya lampirkan manual di chat)":"Tidak ada"),
+    "",
+    "Mohon konfirmasi harga akhir dan waktu pengerjaan. Terima kasih."
+  ];
+  const message=lines.join("\n");
+  document.getElementById("orderText").textContent=message;
+  document.getElementById("sendWA").href="https://wa.me/"+BUSINESS_WA+"?text="+encodeURIComponent(message);
+  document.getElementById("result").hidden=false;
+  error.hidden=true;
+  document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+
+document.getElementById("year").textContent=new Date().getFullYear();
+updateTotal();
+</script>
+</body>
+</html>
