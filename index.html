@@ -31,6 +31,7 @@ main{padding:22px 0 100px}
 .section-title{margin:0 0 12px;font-size:20px;color:var(--navy)}
 .panel{padding:18px}.service-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .service{padding:15px;border:1px solid var(--line);border-radius:14px;background:white}
+.service img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:10px}
 .service .emoji{font-size:26px}.service b{display:block;margin:5px 0}.service small{display:block;color:var(--muted);min-height:38px}
 .price{font-weight:800;color:var(--green);margin-top:8px}
 .steps{display:grid;gap:13px}.step{display:flex;gap:12px;align-items:flex-start}.num{width:30px;height:30px;flex:none;border-radius:50%;background:var(--soft);color:#8a5a14;display:grid;place-items:center;font-weight:800}
@@ -107,10 +108,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <section class="page" id="layanan">
   <section><h2 class="section-title">Daftar layanan &amp; harga</h2>
     <div class="service-grid">
-      <article class="service"><div class="emoji">👞</div><b>Ganti sol</b><small>Penggantian sol sepatu yang sudah aus atau rusak.</small><div class="price">Rp25.000 / pasang</div></article>
-      <article class="service"><div class="emoji">🧵</div><b>Jahit sol</b><small>Jahitan pada bagian sol agar lebih kuat.</small><div class="price">Rp20.000 / pasang</div></article>
-      <article class="service"><div class="emoji">🩹</div><b>Lem sol</b><small>Untuk sol sepatu yang mulai terlepas.</small><div class="price">Rp15.000 / pasang</div></article>
-      <article class="service"><div class="emoji">🪡</div><b>Jahit bagian atas</b><small>Perbaikan jahitan pada bagian atas sepatu.</small><div class="price">Rp25.000 / pasang</div></article>
+      <article class="service"><img src="images/ganti-sol.jpeg" alt="Contoh layanan ganti sol sepatu" loading="lazy"><b>Ganti sol</b><small>Penggantian sol sepatu yang sudah aus atau rusak.</small><div class="price">Rp25.000 / pasang</div></article>
+      <article class="service"><img src="images/jahit-sol.jpeg" alt="Contoh proses jahit sol sepatu" loading="lazy"><b>Jahit sol</b><small>Jahitan pada bagian sol agar lebih kuat.</small><div class="price">Rp20.000 / pasang</div></article>
+      <article class="service"><img src="images/lem-sol.jpeg" alt="Contoh proses lem sol sepatu" loading="lazy"><b>Lem sol</b><small>Untuk sol sepatu yang mulai terlepas.</small><div class="price">Rp15.000 / pasang</div></article>
+      <article class="service"><img src="images/jahit-bagian-atas.jpeg" alt="Contoh proses jahit bagian atas sepatu" loading="lazy"><b>Jahit bagian atas</b><small>Perbaikan jahitan pada bagian atas sepatu.</small><div class="price">Rp25.000 / pasang</div></article>
     </div>
     <p class="notice">Harga di atas merupakan estimasi awal. Biaya akhir dapat dikonfirmasi setelah kondisi sepatu diperiksa. Layanan tambahan perlu dikonfirmasi terlebih dahulu.</p>
     <button class="btn dark full" onclick="showPage('pesan')">Pilih layanan &amp; pesan</button>
